@@ -167,7 +167,7 @@ def Rigid_alignment(source, target, epochs=2000, sample_size=20000, lr_rot=0.01,
 
 
 
-def partial_alignment(source, target, epochs=2000, sample_size=20000, lr_rot=0.01, lr_trans=0.5, device=None):
+def partial_alignment(source, target, epochs=2000, sample_size=20000, lr_rot=0.01, lr_trans=0.5, scan=0.03, device=None):
     """
     Partially align a source slice to a target slice using region‑of‑interest (ROI) guided rigid transformation.
 
@@ -231,7 +231,7 @@ def partial_alignment(source, target, epochs=2000, sample_size=20000, lr_rot=0.0
     
     t_min = target_t.min(dim=1)[0].squeeze()
     t_max = target_t.max(dim=1)[0].squeeze()
-    step_size = roi_size * 0.03 # 3% overleap
+    step_size = roi_size * scan # 3% overleap
     
     x_coords = torch.arange(t_min[0].item(), t_max[0].item() + step_size, step_size, device=device)
     y_coords = torch.arange(t_min[1].item(), t_max[1].item() + step_size, step_size, device=device)
